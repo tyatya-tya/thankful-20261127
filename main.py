@@ -11,6 +11,8 @@ So I won't ask you to feel anything grand. I only want to leave something small 
 Rest now. The pages will wait. You did the hard part, and you did it kindly."""
 
 def main() -> None:
+    if not 1 <= len(TEXT) <= 1000:
+        raise ValueError(f"entry text must be 1-1000 characters, got {len(TEXT)}")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(TEXT)
